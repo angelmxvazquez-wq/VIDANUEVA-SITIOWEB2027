@@ -62,7 +62,7 @@
 .rp__vivo {
   display: inline-flex; align-items: flex-end; gap: 2px;
   padding: 3px 7px; border-radius: 999px;
-  background: var(--rp-acento); color: #fff;
+  background: var(--rp-acento-fuerte, #0b74b0); color: #fff;
 }
 .rp__vivo i { display: inline-block; width: 2px; height: 4px; margin-bottom: 1px; background: currentColor; border-radius: 1px; }
 .rp__vivo i:last-of-type { margin-right: 4px; }

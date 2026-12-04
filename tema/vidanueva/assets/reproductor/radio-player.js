@@ -50,9 +50,14 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .finally(function () { clearTimeout(t); });
   }
+  // "06:30" -> "6:30 a. m."
   function hhmm(hm) {
-    var m = minutos(hm) % 1440;
-    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    var m = minutos(hm) % 1440, h = Math.floor(m / 60);
+    return ((h % 12) || 12) + ':' + String(m % 60).padStart(2, '0') + (h < 12 ? ' a. m.' : ' p. m.');
+  }
+  function rango(a, b) {
+    var x = hhmm(a), y = hhmm(b);
+    return x.slice(-5) === y.slice(-5) ? x.slice(0, -6) + ' a ' + y : x + ' a ' + y;
   }
 
   /* ---------- Reloj y programación ---------- */
@@ -119,9 +124,10 @@
     },
     json: function (c) {
       return getJSON(c.url).then(function (j) {
-        var t = obtenerRuta(j, c.rutaTitulo), a = obtenerRuta(j, c.rutaArtista);
-        if (a) return { artista: String(a), titulo: String(t || '') };
-        return separarTitulo(t);
+        var t = obtenerRuta(j, c.rutaTitulo), a = obtenerRuta(j, c.rutaArtista), img = obtenerRuta(j, c.rutaCaratula);
+        var r = a ? { artista: String(a), titulo: String(t || '') } : separarTitulo(t);
+        if (r && img) r.caratula = String(img);
+        return r;
       });
     }
   };
@@ -308,7 +314,7 @@
   Motor.prototype.info = function () {
     var c = this.cfg, p = this.programa, s = this.cancion, v;
     if (p) {
-      var sub = [p.locutor ? 'Con ' + p.locutor : '', hhmm(p.inicio) + ' – ' + hhmm(p.fin)].filter(Boolean).join(' · ');
+      var sub = [p.locutor ? 'Con ' + p.locutor : '', rango(p.inicio, p.fin)].filter(Boolean).join(' · ');
       v = { tipo: 'Al aire', titulo: p.nombre, subtitulo: sub, imagen: p.imagen || c.logo, artista: p.locutor || c.nombre };
     } else if (s) {
       v = { tipo: 'Sonando ahora', titulo: s.titulo, subtitulo: s.artista || c.nombre, imagen: s.caratula || c.logo, artista: s.artista || c.nombre };
@@ -421,6 +427,9 @@
   var RadioPlayer = window.RadioPlayer = {
     motor: function () { return motor || (motor = new Motor(window.RADIO_CONFIG)); },
     montar: function (el) { if (!el.radioPlayer) el.radioPlayer = new Vista(el, RadioPlayer.motor()); return el.radioPlayer; },
+    // Avisa a fn(info) cada vez que cambia el estado o lo que se muestra
+    escuchar: function (fn) { var m = RadioPlayer.motor(); m.vistas.push({ pintar: fn }); fn(m.info()); },
+    reloj: function (cfg) { cfg = cfg || window.RADIO_CONFIG; return relojEstacion(cfg.zonaHoraria); },
     programaActual: function (cfg) {
       cfg = cfg || window.RADIO_CONFIG;
       return programaActual(cfg.programacion, relojEstacion(cfg.zonaHoraria));
