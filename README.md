@@ -88,7 +88,7 @@ El **registro sigue funcionando con tu plugin** en la página de cada evento. Si
 
 ## Versículo del día
 
-En la portada aparece un versículo que **cambia solo cada día** a la medianoche (hora de Mérida). El tema trae 151 versículos de la Reina-Valera 1960.
+En la portada aparece un versículo que **cambia solo cada día** a la medianoche (hora de Mérida). El tema trae 450 versículos de la Reina-Valera 1960 (la lista completa para revisarlos está en `dist/versiculos-para-revisar.csv`).
 Para usar los tuyos: **Vida Nueva → Ajustes → Versículo del día**, uno por renglón: `Texto del versículo | Juan 3:16`. Si dejas el campo vacío se usan los del tema.
 
 ## Peticiones y mensajes
