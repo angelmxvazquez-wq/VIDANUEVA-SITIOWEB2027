@@ -4,6 +4,7 @@
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="theme-color" content="#12233f">
+	<?php if ( ! has_site_icon() ) : ?><link rel="icon" href="<?php echo esc_url( VN_URI . '/assets/img/icono.svg' ); ?>"><?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -28,11 +29,7 @@
 	<header class="vn-header">
 		<div class="vn-contenedor vn-header__in">
 			<a class="vn-marca" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-				<img src="<?php echo esc_url( vn_logo_url() ); ?>" alt="Vida Nueva 101.9 FM" width="64" height="64">
-				<span class="vn-marca__txt">
-					<b>Vida Nueva</b>
-					<small>101.9 FM · <?php echo esc_html( vn_opcion( 'eslogan' ) ); ?></small>
-				</span>
+				<img class="vn-marca__logo" src="<?php echo esc_url( vn_logo_url( 'medium_large' ) ); ?>" alt="Vida Nueva 101.9 FM · <?php echo esc_attr( vn_opcion( 'eslogan' ) ); ?>" width="186" height="60">
 			</a>
 
 			<button class="vn-menu-btn" type="button" aria-controls="vn-nav" aria-expanded="false" aria-label="Abrir menú">
@@ -53,7 +50,7 @@
 
 			<a class="vn-envivo" href="<?php echo esc_url( vn_url_pagina( 'reproductor' ) ); ?>" data-vn-play>
 				<span class="vn-envivo__punto" aria-hidden="true"></span>
-				<span class="vn-envivo__txt">Escuchar en vivo</span>
+				<span class="vn-envivo__txt">Escuchar en vivo</span><span class="vn-envivo__corto" aria-hidden="true">En vivo</span>
 			</a>
 		</div>
 	</header>

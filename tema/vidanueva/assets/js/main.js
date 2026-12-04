@@ -18,6 +18,9 @@
     document.querySelectorAll('.vn-envivo__txt').forEach(function (t) {
       t.textContent = radioActiva ? 'Pausar radio' : 'Escuchar en vivo';
     });
+    document.querySelectorAll('.vn-envivo__corto').forEach(function (t) {
+      t.textContent = radioActiva ? 'Pausar' : 'En vivo';
+    });
   }
   if (RP) {
     RP.escuchar(function (info) {

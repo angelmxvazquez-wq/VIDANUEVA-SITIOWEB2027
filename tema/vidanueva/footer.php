@@ -3,8 +3,7 @@
 <footer id="vn-pie" class="vn-pie">
 	<div class="vn-contenedor vn-pie__grid">
 		<div class="vn-pie__marca">
-			<img src="<?php echo esc_url( vn_logo_url() ); ?>" alt="Vida Nueva 101.9 FM" width="96" height="96" loading="lazy">
-			<p>Vida Nueva 101.9 FM<br><?php echo esc_html( vn_opcion( 'eslogan' ) ); ?></p>
+			<img class="vn-pie__logo" src="<?php echo esc_url( vn_logo_url( 'medium_large' ) ); ?>" alt="Vida Nueva 101.9 FM · <?php echo esc_attr( vn_opcion( 'eslogan' ) ); ?>" width="240" height="77" loading="lazy">
 			<div class="vn-redes">
 				<?php foreach ( vn_redes() as $k => $r ) : ?>
 					<a href="<?php echo esc_url( $r['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $r['nombre'] ); ?>"><?php echo vn_icono( $k, 20 ); ?></a>

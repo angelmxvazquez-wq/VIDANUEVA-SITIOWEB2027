@@ -66,6 +66,20 @@ function vn_sanitizar_opciones( $in ) {
 			}
 		}
 	}
+	// Logo e imagen cuadrada: se guardan donde WordPress los usa (Identidad del sitio).
+	if ( isset( $in['logo_id'] ) ) {
+		$id = absint( $in['logo_id'] );
+		if ( $id && wp_attachment_is_image( $id ) ) {
+			set_theme_mod( 'custom_logo', $id );
+		} elseif ( ! $id ) {
+			remove_theme_mod( 'custom_logo' );
+		}
+	}
+	if ( isset( $in['icono_id'] ) ) {
+		$id = absint( $in['icono_id'] );
+		update_option( 'site_icon', $id && wp_attachment_is_image( $id ) ? $id : 0 );
+	}
+
 	// Si cambia el stream o el canal, volver a detectar.
 	$antes = get_option( 'vn_opciones', array() );
 	if ( ( $antes['stream'] ?? '' ) !== $out['stream'] || ( $antes['metadatos_url'] ?? '' ) !== $out['metadatos_url'] ) {
@@ -81,6 +95,33 @@ function vn_sanitizar_opciones( $in ) {
 add_action( 'admin_menu', function () {
 	add_menu_page( 'Vida Nueva', 'Vida Nueva', 'manage_options', 'vidanueva', 'vn_pagina_opciones', 'dashicons-microphone', 3 );
 	add_submenu_page( 'vidanueva', 'Ajustes de la estación', 'Ajustes', 'manage_options', 'vidanueva', 'vn_pagina_opciones' );
+} );
+
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( 'toplevel_page_vidanueva' !== $hook ) {
+		return;
+	}
+	wp_enqueue_media();
+	wp_add_inline_script( 'media-editor', "jQuery(function ($) {
+		$('.vn-img-elegir').on('click', function (e) {
+			e.preventDefault();
+			var td = $(this).closest('td');
+			var marco = wp.media({ title: $(this).data('titulo'), library: { type: 'image' }, multiple: false, button: { text: 'Usar esta imagen' } });
+			marco.on('select', function () {
+				var a = marco.state().get('selection').first().toJSON();
+				td.find('.vn-img-id').val(a.id);
+				td.find('.vn-img-prev').html('<img src=\"' + (a.sizes && a.sizes.medium ? a.sizes.medium.url : a.url) + '\" alt=\"\" style=\"max-height:90px;max-width:300px;background:#fff;padding:8px;border:1px solid #dcdcde;border-radius:6px\">');
+				td.find('.vn-img-quitar').prop('hidden', false);
+			});
+			marco.open();
+		});
+		$('.vn-img-quitar').on('click', function () {
+			var td = $(this).closest('td');
+			td.find('.vn-img-id').val('0');
+			td.find('.vn-img-prev').empty();
+			$(this).prop('hidden', true);
+		});
+	});" );
 } );
 
 function vn_pagina_opciones() {
@@ -102,7 +143,7 @@ function vn_pagina_opciones() {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<?php wp_nonce_field( 'vn_importar' ); ?>
 					<input type="hidden" name="action" value="vn_importar_videos">
-					<?php submit_button( 'Importar videos ahora', 'secondary', 'submit', false ); ?>
+					<?php submit_button( 'Importar videos ahora', 'secondary', 'vn_btn_importar', false ); ?>
 				</form>
 			</div>
 			<div class="card" style="margin:0;max-width:420px">
@@ -111,7 +152,7 @@ function vn_pagina_opciones() {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<?php wp_nonce_field( 'vn_probar_meta' ); ?>
 					<input type="hidden" name="action" value="vn_probar_metadatos">
-					<?php submit_button( 'Probar ahora', 'secondary', 'submit', false ); ?>
+					<?php submit_button( 'Probar ahora', 'secondary', 'vn_btn_probar', false ); ?>
 				</form>
 			</div>
 			<div class="card" style="margin:0;max-width:420px">
@@ -120,13 +161,36 @@ function vn_pagina_opciones() {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<?php wp_nonce_field( 'vn_instalar' ); ?>
 					<input type="hidden" name="action" value="vn_instalar">
-					<?php submit_button( 'Crear contenido que falte', 'secondary', 'submit', false ); ?>
+					<?php submit_button( 'Crear contenido que falte', 'secondary', 'vn_btn_instalar', false ); ?>
 				</form>
 			</div>
 		</div>
 
 		<form method="post" action="options.php">
 			<?php settings_fields( 'vn_opciones_grupo' ); ?>
+			<h2 class="title">Logo</h2>
+			<p>El logo que subas aquí se reemplaza en <strong>todo el sitio</strong>: encabezado, pie de página, reproductor y ventana del reproductor.</p>
+			<table class="form-table" role="presentation">
+				<?php
+				foreach ( array(
+					'logo_id'  => array( 'Logo', (int) get_theme_mod( 'custom_logo' ), vn_logo_url( 'medium' ), 'Horizontal, PNG con fondo transparente (recomendado 900 × 300 px).' ),
+					'icono_id' => array( 'Imagen cuadrada (opcional)', (int) get_option( 'site_icon' ), get_site_icon_url( 256 ), 'Se usa en el reproductor y en la pestaña del navegador. Cuadrada, 512 × 512 px. Si no subes una, el reproductor usa el logo.' ),
+				) as $k => $c ) :
+					?>
+					<tr>
+						<th scope="row"><?php echo esc_html( $c[0] ); ?></th>
+						<td>
+							<div class="vn-img-prev" style="margin-bottom:8px">
+								<?php if ( $c[2] ) : ?><img src="<?php echo esc_url( $c[2] ); ?>" alt="" style="max-height:90px;max-width:300px;background:#fff;padding:8px;border:1px solid #dcdcde;border-radius:6px"><?php endif; ?>
+							</div>
+							<input type="hidden" class="vn-img-id" name="vn_opciones[<?php echo esc_attr( $k ); ?>]" value="<?php echo (int) $c[1]; ?>">
+							<button type="button" class="button button-primary vn-img-elegir" data-titulo="<?php echo esc_attr( $c[0] ); ?>"><?php echo $c[1] ? 'Reemplazar' : 'Subir'; ?> <?php echo esc_html( strtolower( $c[0] ) ); ?></button>
+							<button type="button" class="button-link vn-img-quitar" <?php echo $c[1] ? '' : 'hidden'; ?>>Quitar</button>
+							<p class="description"><?php echo esc_html( $c[3] ); ?> Después presiona <strong>Guardar ajustes</strong>.</p>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+			</table>
 			<?php foreach ( vn_campos_opciones() as $titulo => $campos ) : ?>
 				<h2 class="title"><?php echo esc_html( $titulo ); ?></h2>
 				<table class="form-table" role="presentation">
@@ -158,7 +222,8 @@ function vn_pagina_opciones() {
 
 		<h2 class="title">¿Dónde se edita cada cosa?</h2>
 		<ul style="list-style:disc;padding-left:20px">
-			<li><strong>Logo:</strong> Apariencia → Personalizar → Identidad del sitio.</li>
+			<li><strong>Logo (horizontal, PNG transparente):</strong> Apariencia → Personalizar → Identidad del sitio → Logo.</li>
+			<li><strong>Imagen cuadrada del reproductor y de la pestaña del navegador:</strong> Apariencia → Personalizar → Identidad del sitio → Icono del sitio (512 × 512 px).</li>
 			<li><strong>Programas, horarios y banners del slider:</strong> menú <em>Programas</em>.</li>
 			<li><strong>Videos (Revive nuestros programas):</strong> menú <em>Videos</em>. Se importan solos de YouTube.</li>
 			<li><strong>Texto de Nosotros, Misión, Visión y Valores:</strong> Páginas → Nosotros.</li>

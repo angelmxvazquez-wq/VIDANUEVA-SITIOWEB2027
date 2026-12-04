@@ -77,10 +77,7 @@ h3, .vn-h3 { font-size: 20px; font-weight: 700; }
 .vn-header__in { display: flex; align-items: center; gap: 24px; min-height: 84px; }
 .vn-marca { display: flex; align-items: center; gap: 12px; color: var(--vn-marino); margin-right: auto; }
 .vn-marca:hover { text-decoration: none; color: var(--vn-marino); }
-.vn-marca img { width: 60px; height: 60px; object-fit: contain; border-radius: 12px; }
-.vn-marca__txt { display: flex; flex-direction: column; line-height: 1.15; }
-.vn-marca__txt b { font-family: var(--vn-titulos); font-weight: 800; font-size: 20px; }
-.vn-marca__txt small { font-size: 13px; color: var(--vn-texto-2); }
+.vn-marca__logo { display: block; height: 60px; width: auto; max-width: 240px; object-fit: contain; }
 
 .vn-nav__lista { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .vn-nav__lista a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--vn-marino); font-weight: 600; font-size: 15px; }
@@ -90,6 +87,7 @@ h3, .vn-h3 { font-size: 20px; font-weight: 700; }
 
 .vn-envivo { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--vn-rojo); color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap; }
 .vn-envivo:hover { background: #a00d25; color: #fff; text-decoration: none; }
+.vn-envivo__corto { display: none; }
 .vn-envivo__punto { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: vn-latido 1.6s ease-in-out infinite; }
 
 .vn-menu-btn { display: none; width: 46px; height: 46px; border: 0; border-radius: 12px; background: var(--vn-suave); color: var(--vn-marino); cursor: pointer; align-items: center; justify-content: center; order: 3; }
@@ -103,12 +101,14 @@ h3, .vn-h3 { font-size: 20px; font-weight: 700; }
 	.vn-nav__lista { flex-direction: column; }
 	.vn-nav__lista a { padding: 14px 12px; font-size: 17px; border-bottom: 1px solid var(--vn-borde); border-radius: 0; }
 	.vn-nav__lista .current-menu-item > a { box-shadow: inset 4px 0 0 var(--vn-azul); border-radius: 0; }
-	.vn-marca img { width: 48px; height: 48px; }
+	.vn-marca__logo { height: 50px; max-width: 190px; }
 }
 @media (max-width: 520px) {
-	.vn-marca__txt { display: none; }
-	.vn-header__in { gap: 10px; }
-	.vn-envivo__txt { font-size: 14px; }
+	.vn-marca__logo { height: 42px; max-width: 128px; }
+	.vn-header__in { gap: 8px; }
+	.vn-envivo { padding: 0 14px; gap: 8px; }
+	.vn-envivo__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	.vn-envivo__corto { display: inline; }
 	.vn-topbar__datos a:nth-child(2) { display: none; }
 }
 
@@ -324,8 +324,7 @@ a.vn-contacto__item:hover { text-decoration: none; box-shadow: inset 0 0 0 2px v
 .vn-pie a { color: #dbe5f2; }
 .vn-pie a:hover { color: #fff; }
 .vn-pie__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px; padding-block: 56px 40px; }
-.vn-pie__marca img { width: 96px; height: 96px; border-radius: 16px; background: #fff; object-fit: contain; }
-.vn-pie__marca p { margin: 12px 0; line-height: 1.5; }
+.vn-pie__logo { display: block; width: 100%; max-width: 250px; height: auto; padding: 14px 18px; margin-bottom: 14px; border-radius: 16px; background: #fff; }
 .vn-pie__marca .vn-redes { margin-left: -8px; }
 .vn-pie__titulo { font-family: var(--vn-fuente); font-size: 15px; font-weight: 700; color: #fff; margin: 0 0 14px; letter-spacing: 0; }
 .vn-pie__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

@@ -73,6 +73,15 @@ function vn_logo_url( $tam = 'medium' ) {
 	return VN_URI . '/assets/img/logo.svg';
 }
 
+/** Imagen cuadrada para el reproductor: Icono del sitio, o el icono provisional del tema. */
+function vn_icono_url() {
+	$icono = get_site_icon_url( 512 );
+	if ( $icono ) {
+		return $icono;
+	}
+	return get_theme_mod( 'custom_logo' ) ? vn_logo_url( 'medium_large' ) : VN_URI . '/assets/img/icono.svg';
+}
+
 function vn_whatsapp_url( $texto = '' ) {
 	$num = preg_replace( '/\D+/', '', vn_opcion( 'whatsapp' ) );
 	return 'https://wa.me/' . $num . ( $texto ? '?text=' . rawurlencode( $texto ) : '' );

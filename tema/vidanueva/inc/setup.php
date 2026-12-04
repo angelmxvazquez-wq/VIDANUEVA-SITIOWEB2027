@@ -5,7 +5,7 @@ add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'vidanueva', VN_DIR . '/languages' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', array( 'height' => 300, 'width' => 300, 'flex-height' => true, 'flex-width' => true ) );
+	add_theme_support( 'custom-logo', array( 'height' => 200, 'width' => 600, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );

@@ -45,7 +45,8 @@ Si algo falta, en **Vida Nueva → Ajustes** está el botón **«Crear contenido
 
 ## Después de activar: solo falta agregar fotos
 
-1. **Logo:** Apariencia → Personalizar → Identidad del sitio → Logo. Usa un PNG con fondo transparente.
+1. **Logo:** **Vida Nueva → Ajustes → Logo → «Subir logo»**, elige tu logo y presiona **Guardar ajustes**. Se reemplaza en **todo el sitio**: encabezado, pie de página, reproductor y ventana del reproductor. Usa un PNG horizontal con fondo transparente (recomendado 900 × 300 px).
+   - **Imagen cuadrada (opcional):** en el mismo lugar. Es el ícono de la pestaña del navegador, del celular y de la pantalla de bloqueo cuando suena la radio. Si no la subes, se usa el logo.
 2. **Banners del slider:** menú **Programas** → abre cada programa:
    - **Banner para computadora** (caja de la derecha): **1920 × 800 px**.
    - **Banner para celular** (opcional): **1080 × 1350 px**, vertical.
@@ -110,7 +111,7 @@ tema/vidanueva/
 ├── inc/            programas, videos, youtube, radio (metadatos), peticiones, eventos, instalador, ajustes
 ├── template-parts/ slider, lista del día, tarjeta de video
 ├── page-*.php      plantillas: programación, revive, eventos, nosotros, contacto, reproductor
-└── assets/         css, js, reproductor (radio-player.js / .css), logo provisional
+└── assets/         css, js, reproductor (radio-player.js / .css), logo e ícono provisionales
 ```
 
 Empaquetar:

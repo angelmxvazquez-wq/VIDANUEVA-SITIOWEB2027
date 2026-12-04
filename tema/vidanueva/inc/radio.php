@@ -28,7 +28,7 @@ function vn_config_reproductor() {
 	return array(
 		'nombre'       => 'Vida Nueva 101.9 FM',
 		'eslogan'      => vn_opcion( 'eslogan' ),
-		'logo'         => vn_logo_url(),
+		'logo'         => vn_icono_url(),
 		'stream'       => vn_opcion( 'stream' ),
 		'zonaHoraria'  => vn_opcion( 'zona' ),
 		'caratulas'    => true,

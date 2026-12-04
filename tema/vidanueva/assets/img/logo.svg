@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-  <!-- Logo PROVISIONAL. Reemplazar por el logo oficial (img/logo.png) y cambiar 'logo' en config.js -->
-  <rect width="300" height="300" fill="#ffffff"/>
-  <g fill="none" stroke="#1e9bd7" stroke-width="9" stroke-linecap="round">
-    <path d="M238 42a26 26 0 0 1 0 40"/>
-    <path d="M254 28a46 46 0 0 1 0 68"/>
-  </g>
-  <text x="150" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#1e9bd7">101.9 FM</text>
-  <text x="150" y="160" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="58" font-weight="700" fill="#12233f">Vida</text>
-  <text x="150" y="215" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="58" font-weight="700" fill="#12233f">Nueva</text>
-  <text x="150" y="252" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#12233f">La radio de la familia</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200">
+  <!-- Logo PROVISIONAL. Sube el logo oficial en Apariencia > Personalizar > Identidad del sitio -->
+  <g fill="none" stroke="#1e9bd7" stroke-width="13" stroke-linecap="round"><path d="M519.5 60.7A48 48 0 0 1 519.5 139.3"/><path d="M536.7 36.1A78 78 0 0 1 536.7 163.9"/><path d="M553.9 11.5A108 108 0 0 1 553.9 188.5"/></g>
+  <text x="18" y="46" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#1e9bd7">XHCSAG | 101.9 FM</text>
+  <text x="10" y="132" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="88" font-weight="700" fill="#12233f">Vida Nueva</text>
+  <text x="20" y="178" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#12233f">La radio de la familia</text>
 </svg>
