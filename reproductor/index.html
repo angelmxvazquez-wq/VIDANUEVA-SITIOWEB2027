@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vida Nueva 101.9 FM · En vivo</title>
+  <meta name="theme-color" content="#12233f">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="radio-player.css">
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      display: grid; place-items: center;
+      padding: 16px; box-sizing: border-box;
+      background: radial-gradient(circle at 30% 10%, #1b3a66, #0a1628 70%);
+    }
+    .contenedor { width: 100%; max-width: 420px; }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <div data-radio-player data-rp-layout="tarjeta"></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="radio-player.js"></script>
+</body>
+</html>

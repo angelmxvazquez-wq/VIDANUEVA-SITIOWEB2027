@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ejemplo: barra de reproductor</title>
+  <link rel="stylesheet" href="radio-player.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; color: #12233f; background: #f4f7fb; padding-bottom: 110px; }
+    header { background: #fff; padding: 18px 24px; box-shadow: 0 1px 0 #e3e8ef; }
+    main { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+    .bloque { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 24px; }
+    a.boton { display: inline-block; padding: 10px 16px; border-radius: 999px; background: #1e9bd7; color: #fff; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><strong>Vida Nueva 101.9 FM</strong></header>
+  <main>
+    <h1>Así se ve el reproductor dentro de una página</h1>
+    <p>Abajo: barra fija. Aquí: versión en línea, que se adapta al ancho de donde la coloques.</p>
+    <div class="bloque">
+      <div data-radio-player></div>
+    </div>
+    <p style="margin-top:32px">
+      <a class="boton" href="index.html" onclick="window.open(this.href,'radio','width=420,height=680');return false;">Abrir reproductor en ventana</a>
+    </p>
+  </main>
+  <div data-radio-player data-rp-layout="barra"></div>
+  <script src="config.js"></script>
+  <script src="radio-player.js"></script>
+</body>
+</html>

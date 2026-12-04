@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- Logo PROVISIONAL. Reemplazar por el logo oficial (img/logo.png) y cambiar 'logo' en config.js -->
+  <rect width="300" height="300" fill="#ffffff"/>
+  <g fill="none" stroke="#1e9bd7" stroke-width="9" stroke-linecap="round">
+    <path d="M238 42a26 26 0 0 1 0 40"/>
+    <path d="M254 28a46 46 0 0 1 0 68"/>
+  </g>
+  <text x="150" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#1e9bd7">101.9 FM</text>
+  <text x="150" y="160" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="58" font-weight="700" fill="#12233f">Vida</text>
+  <text x="150" y="215" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="58" font-weight="700" fill="#12233f">Nueva</text>
+  <text x="150" y="252" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#12233f">La radio de la familia</text>
+</svg>
