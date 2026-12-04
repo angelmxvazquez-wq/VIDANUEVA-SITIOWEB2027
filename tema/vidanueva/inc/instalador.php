@@ -56,7 +56,7 @@ function vn_programas_iniciales() {
 		array( 'Deportes a Tiempo', array( array( array( 1, 3, 5 ), '11:00', '12:00' ) ) ),
 		array( 'Restaurados para Restaurar', array( array( array( 2 ), '11:00', '12:00' ) ) ),
 		array( 'Directo al Corazón', array( array( array( 4 ), '11:00', '12:00' ) ) ),
-		array( 'Prodigos', array( array( array( 1 ), '18:00', '19:00' ) ) ),
+		array( 'Pródigos', array( array( array( 1 ), '18:00', '19:00' ) ) ),
 		array( 'Vidas de Alto Rendimiento', array( array( array( 3 ), '18:00', '19:00' ) ) ),
 		array( 'Corazones Encendidos', array( array( array( 6 ), '09:00', '10:00' ) ) ),
 		array( 'Transformación 360', array( array( array( 6 ), '10:00', '11:00' ) ) ),

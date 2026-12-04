@@ -30,7 +30,7 @@ Solo subir el tema no basta para tener todo el contenido, así que el tema **lo 
 
 | Se crea | Detalle |
 |---|---|
-| **14 programas con su horario** | Angelito al Aire, Restauremos Familias, Espíritu de Liderazgo, Escuela para Padres, Mujer a Mujer, Activar tu Fe y Afirmar tu Propósito, Deportes a Tiempo, Restaurados para Restaurar, Directo al Corazón, Prodigos, Vidas de Alto Rendimiento, Corazones Encendidos, Transformación 360 y Youth Worship |
+| **14 programas con su horario** | Angelito al Aire, Restauremos Familias, Espíritu de Liderazgo, Escuela para Padres, Mujer a Mujer, Activar tu Fe y Afirmar tu Propósito, Deportes a Tiempo, Restaurados para Restaurar, Directo al Corazón, Pródigos, Vidas de Alto Rendimiento, Corazones Encendidos, Transformación 360 y Youth Worship |
 | **Páginas** | Inicio, Programación, Revive nuestros programas, Eventos, Nosotros, Contacto, Reproductor y las 5 páginas legales |
 | **Menús** | Menú principal, menú del pie y enlaces legales, ya colocados en su lugar |
 | **Portada** | La página de inicio queda como portada |
