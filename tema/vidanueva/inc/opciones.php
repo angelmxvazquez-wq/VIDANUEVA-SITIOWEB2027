@@ -40,6 +40,9 @@ function vn_campos_opciones() {
 			'yt_api_key'  => array( 'Clave de API de YouTube (opcional)', 'text', 'Sin clave se importan los 15 videos más recientes cada hora. Con clave se importa todo el historial del canal.' ),
 			'yt_auto'     => array( 'Importar videos automáticamente cada hora', 'checkbox' ),
 		),
+		'Versículo del día' => array(
+			'versiculos' => array( 'Versículos propios (opcional)', 'textarea', 'Déjalo vacío para usar los ' . count( vn_versiculos_defecto() ) . ' versículos que trae el tema (Reina-Valera 1960). Para usar los tuyos, escribe uno por renglón así: «Texto del versículo | Juan 3:16». Cambia solo cada día a la medianoche.' ),
+		),
 	);
 }
 
@@ -203,7 +206,7 @@ function vn_pagina_opciones() {
 							<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $c[0] ); ?></label></th>
 							<td>
 								<?php if ( 'textarea' === $c[1] ) : ?>
-									<textarea class="large-text" rows="3" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $n ); ?>"><?php echo esc_textarea( $v ); ?></textarea>
+									<textarea class="large-text" rows="<?php echo 'versiculos' === $k ? 10 : 3; ?>" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $n ); ?>"><?php echo esc_textarea( $v ); ?></textarea>
 								<?php elseif ( 'checkbox' === $c[1] ) : ?>
 									<input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $n ); ?>" value="1" <?php checked( '1', $v ); ?>>
 								<?php else : ?>

@@ -48,18 +48,31 @@ $videos = vn_consulta_videos( array( 'por_pagina' => 6 ) );
 	</div>
 </section>
 
-<?php $eventos = vn_proximos_eventos( 3 ); ?>
-<?php if ( $eventos ) : ?>
-	<section class="vn-seccion vn-contenedor">
-		<div class="vn-seccion__cab">
-			<h2>Próximos eventos</h2>
-			<a href="<?php echo esc_url( vn_url_pagina( 'eventos' ) ); ?>">Todos los eventos →</a>
-		</div>
-		<div class="vn-rejilla vn-rejilla--eventos">
-			<?php foreach ( $eventos as $e ) { echo vn_tarjeta_evento( $e ); } // phpcs:ignore ?>
-		</div>
-	</section>
-<?php endif; ?>
+<?php $versiculo = vn_versiculo_hoy(); ?>
+<section class="vn-seccion vn-contenedor vn-dos vn-dos--igual" aria-label="Versículo del día y cómo escucharnos">
+	<figure class="vn-versiculo">
+		<figcaption class="vn-versiculo__cab">Versículo del día</figcaption>
+		<blockquote class="vn-versiculo__texto">
+			<p><?php echo esc_html( $versiculo['texto'] ); ?></p>
+		</blockquote>
+		<cite class="vn-versiculo__cita"><?php echo esc_html( $versiculo['cita'] ); ?></cite>
+		<a class="vn-boton vn-boton--chico vn-versiculo__compartir" href="<?php echo esc_url( vn_versiculo_compartir( $versiculo ) ); ?>" target="_blank" rel="noopener" data-no-ajax><?php echo vn_icono( 'whatsapp', 18 ); // phpcs:ignore ?> Compartir por WhatsApp</a>
+	</figure>
+
+	<div class="vn-escuchanos">
+		<h2>Escúchanos donde estés</h2>
+		<p>En el <strong>101.9 FM</strong> en Mérida y en vivo por internet desde cualquier lugar: tu celular, tu computadora o tu tableta.</p>
+		<a class="vn-boton vn-boton--vivo" href="<?php echo esc_url( vn_url_pagina( 'reproductor' ) ); ?>" data-vn-play><?php echo vn_icono( 'play', 18 ); // phpcs:ignore ?> Escuchar en vivo</a>
+		<ul class="vn-escuchanos__lista">
+			<?php if ( vn_opcion( 'whatsapp' ) ) : ?>
+				<li><a href="<?php echo esc_url( vn_whatsapp_url() ); ?>" target="_blank" rel="noopener" data-no-ajax><?php echo vn_icono( 'whatsapp', 20 ); // phpcs:ignore ?> <span><b>WhatsApp cabina</b> Pide tu canción o manda un saludo</span></a></li>
+			<?php endif; ?>
+			<?php foreach ( vn_redes() as $clave => $red ) : ?>
+				<li><a href="<?php echo esc_url( $red['url'] ); ?>" target="_blank" rel="noopener" data-no-ajax><?php echo vn_icono( $clave, 20 ); // phpcs:ignore ?> <span><b><?php echo esc_html( $red['nombre'] ); ?></b> <?php echo 'youtube' === $clave ? 'Mira nuestros programas en video' : 'Síguenos'; ?></span></a></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
 
 <section class="vn-seccion vn-contenedor vn-dos" id="peticiones">
 	<div class="vn-caja vn-nosotros-corto">

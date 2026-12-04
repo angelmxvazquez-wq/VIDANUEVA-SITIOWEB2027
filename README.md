@@ -7,7 +7,8 @@ Tema de WordPress a la medida para **Vida Nueva 101.9 FM · La radio de la famil
 - **Slider de programas** en bucle que arranca en el programa que está al aire.
 - **Programación** por día y **página de cada programa**.
 - **Revive nuestros programas**: los videos de YouTube se importan solos y se filtran por programa.
-- **Próximos eventos** desde el plugin de eventos, con botón «Registrarme».
+- **Versículo del día** (cambia solo cada día, con botón para compartir por WhatsApp) y sección **«Escúchanos donde estés»** con WhatsApp de cabina y redes.
+- **Página de Eventos** conectada al plugin de eventos.
 - **Peticiones y saludos** (canción, saludo, oración) y **formulario de contacto**. Llegan al correo y al menú *Peticiones*.
 - **Páginas legales**: aviso de privacidad, términos y condiciones, cookies, defensoría de las audiencias y código de ética.
 
@@ -81,9 +82,14 @@ Si algo falta, en **Vida Nueva → Ajustes** está el botón **«Crear contenido
 
 ## Eventos
 
-El tema muestra los próximos eventos, en la portada y en la página *Eventos*, si usas uno de estos plugins:
+La página *Eventos* muestra los próximos eventos si usas uno de estos plugins:
 **The Events Calendar, Events Manager, Modern Events Calendar, Eventin o EventON**.
 El **registro sigue funcionando con tu plugin** en la página de cada evento. Si tu plugin es otro, avísanos el nombre exacto para agregarlo.
+
+## Versículo del día
+
+En la portada aparece un versículo que **cambia solo cada día** a la medianoche (hora de Mérida). El tema trae 151 versículos de la Reina-Valera 1960.
+Para usar los tuyos: **Vida Nueva → Ajustes → Versículo del día**, uno por renglón: `Texto del versículo | Juan 3:16`. Si dejas el campo vacío se usan los del tema.
 
 ## Peticiones y mensajes
 

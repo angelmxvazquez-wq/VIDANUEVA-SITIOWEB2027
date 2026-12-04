@@ -8,6 +8,6 @@ define( 'VN_VERSION', '1.0.0' );
 define( 'VN_DIR', get_template_directory() );
 define( 'VN_URI', get_template_directory_uri() );
 
-foreach ( array( 'utilidades', 'setup', 'opciones', 'programas', 'videos', 'youtube', 'radio', 'peticiones', 'eventos', 'paginas', 'instalador' ) as $vn_archivo ) {
+foreach ( array( 'utilidades', 'setup', 'opciones', 'programas', 'videos', 'youtube', 'radio', 'peticiones', 'eventos', 'versiculos', 'paginas', 'instalador' ) as $vn_archivo ) {
 	require_once VN_DIR . '/inc/' . $vn_archivo . '.php';
 }
